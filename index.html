@@ -11,13 +11,30 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{cursor:po
 .action{position:relative;overflow:hidden;background:linear-gradient(112deg,#87f7d4,#7bd9f9);color:#062335;width:100%;height:52px;border-radius:14px;justify-content:center;font-weight:700;margin-top:auto;box-shadow:0 4px 24px #68edd91c}.action:hover{color:#061428;box-shadow:0 4px 28px #68edd94d;transform:translateY(-2px)}.action:after{content:'';position:absolute;top:0;left:-40%;width:30%;height:100%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff8,transparent);transition:left .64s}.action:hover:after{left:120%}.action:disabled{cursor:wait;opacity:.85}.action:disabled:after{animation:shine 2s infinite}
 .models{display:flex;flex-direction:column;gap:12px}.models h2{margin-bottom:4px}.choice{cursor:pointer;position:relative;gap:14px;padding:12px 16px;background:#0a1220a6;border-radius:16px;border:1px solid var(--line);transition:.2s}.choice:hover{border-color:#74889c}.choice:has(:checked){border-color:#79e7cf;background:#16333c;box-shadow:inset 0 0 16px #62fcdc08}.choice b,.choice small{display:block}.choice small,.notice{font-size:12px}.choice input{margin-left:auto;accent-color:var(--ice);width:17px;height:17px}.choice svg{width:36px;height:36px}.notice{color:var(--soft);text-align:center}.wide{grid-column:1/-1}.record{margin:20px 0 42px}.record .link{color:var(--ice)}.entry{width:100%;text-align:left;margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:16px}.entry div{flex:1;min-width:0}.entry b,.entry small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.doc{padding:12px;background:#21354b;color:#8ad8f5;border-radius:14px}.empty{margin-top:20px;padding:20px 0 4px;border-top:1px solid var(--line);color:var(--soft);text-align:center;font-size:14px}
 .field{display:grid;align-content:center;gap:12px;padding:24px}.field input,select{padding:14px;border:1px solid #435570;border-radius:12px;background:#0c1625;width:100%;min-width:0}select{width:auto;padding:8px 12px;font-size:14px}dialog{width:min(92vw,530px);color:inherit;background:#121e30}dialog::backdrop{background:#050811ab;backdrop-filter:blur(9px)}dialog p{margin-top:16px;font-size:14px}.err{color:#ffb4ac;font-size:14px}.err:empty{display:none}
-.report{grid-template-columns:1fr 1fr;margin:22px 0 72px;overflow-wrap:anywhere}.report p,.report li{margin-top:14px;line-height:2;color:#d2ddeb;white-space:pre-line}.report h2{margin-bottom:16px}.peach{background:radial-gradient(ellipse at top right,#2a4977,transparent 73%),linear-gradient(130deg,#153934,#101c2d)}.peach h1{margin-top:10px}.report img{width:100%;display:block;border-radius:12px;margin-bottom:8px}.report ul{padding-left:22px}.report li::marker{color:var(--ice)}.compare{display:grid;grid-template-columns:1fr 2fr 2fr;gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:15px}.source{display:block;margin-top:12px;font-size:14px}.tools{margin-top:28px}.toc{position:sticky;top:8px;z-index:3;background:#101b2eee;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;display:flex;justify-content:space-around;padding:8px;gap:6px;overflow:auto;font-size:14px}.toc button{white-space:nowrap;color:var(--soft);padding:6px 14px;border-radius:9px}.toc button.on,.toc button:hover{background:#203846;color:var(--ice)}.report section{scroll-margin-top:90px}.report .fig{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.fig h2{grid-column:1/-1;margin-bottom:0}.report .fig p{margin:0}.report .fig:has(img.panorama){grid-template-columns:1fr}.fig img.panorama{max-width:900px;margin:auto}.method{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.method h3{font-size:18px;color:#a6f7e4}.method a,.fig a,.readmore{font-size:14px}.blue{background:linear-gradient(110deg,#142b36,#111d31)}
+.report{grid-template-columns:1fr 1fr;margin:22px 0 72px;overflow-wrap:anywhere}.report p,.report li{margin-top:14px;line-height:2;color:#d2ddeb;white-space:pre-line}.report h2{margin-bottom:16px}.peach{background:radial-gradient(ellipse at top right,#2a4977,transparent 73%),linear-gradient(130deg,#153934,#101c2d)}.peach h1{margin-top:10px}.report img{width:100%;display:block;border-radius:12px;margin-bottom:8px}.report ul{padding-left:22px}.report li::marker{color:var(--ice)}.compare{display:grid;grid-template-columns:1fr 2fr 2fr;gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:15px}.source{display:block;margin-top:12px;font-size:14px}.tools{margin-top:28px}.toc{position:sticky;top:8px;z-index:3;background:#101b2eee;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;display:flex;justify-content:space-around;padding:8px;gap:6px;overflow:auto;font-size:14px}.toc button{white-space:nowrap;color:var(--soft);padding:6px 14px;border-radius:9px}.toc button.on,.toc button:hover{background:#203846;color:var(--ice)}.report section{scroll-margin-top:90px}.report .fig{display:grid;align-items:start;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px}
+.fig h2{grid-column:1/-1;margin-bottom:0}
+.plate{position:sticky;top:88px;align-self:start;z-index:1}
+.plate button{display:block;width:100%;cursor:zoom-in}
+.plate img{object-fit:contain;max-height:calc(100dvh - 156px);background:white}
+.plate .row{font-size:13px;color:var(--soft)}
+.notes{min-width:0}
+.note+.note{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}
+.note h3{font-size:16px;color:#90efdb;line-height:1.55}
+.report .note p{margin:6px 0 0;line-height:1.88;text-wrap:pretty}
+#arch .notes{max-width:86ch}
+#zoom{padding:14px;max-width:96vw;width:fit-content;max-height:96dvh;border-radius:18px}
+#zoom .row{margin-bottom:10px;font-size:14px}
+#zoom img{display:block;max-width:100%;max-height:80dvh;object-fit:contain;border-radius:8px;cursor:zoom-in}
+#zoom .viewport{overflow:auto;max-height:80dvh;max-width:90vw}
+#zoom img.large{max-width:none;max-height:none;cursor:zoom-out}
+body:has(#zoom[open]){overflow:hidden}
+.method{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.method h3{font-size:18px;color:#a6f7e4}.method a,.fig a,.readmore{font-size:14px}.blue{background:linear-gradient(110deg,#142b36,#111d31)}
 #progress{position:fixed;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#81fadc,#6da8ff);z-index:10;box-shadow:0 0 16px #66f4d9}
 @keyframes bob{50%{transform:translateY(-6px)}}@keyframes shine{to{left:125%}}@keyframes enter{from{opacity:0;transform:translateY(10px)}}.grid .card,.intro,.record,.report{animation:enter .55s both}.grid .models{animation-delay:.08s}.record{animation-delay:.15s}[hidden]{display:none!important}
 @media(max-width:900px){header,main{padding:0 18px}.card{padding:20px}.grid{grid-template-columns:1.3fr 1fr;gap:14px}.choice{gap:8px;padding:12px}.intro p{font-size:14px}.intro{min-height:176px}.toc{justify-content:flex-start}}
-@media(max-width:760px){header{height:68px}nav{gap:15px}.brand span,nav svg{display:none}.grid,.report{grid-template-columns:1fr;gap:16px}.intro canvas{width:100%;opacity:.58;mask-image:linear-gradient(90deg,transparent 38%,#000)}.intro p{max-width:70%}.intro h1{font-size:32px}h1{font-size:25px}.card{padding:16px;border-radius:18px}.drop,.field{height:204px;margin-top:12px}.tab{gap:4px;font-size:13px}.compare{grid-template-columns:1fr;gap:6px}.compare:first-of-type{display:none}.compare span:last-child:before{content:'本文：';font-weight:700}.entry time,.entry .doc{display:none}.report .fig{display:block}.fig h2{margin-bottom:16px}.report .fig p{margin-top:12px}.row{flex-wrap:wrap}.tools{font-size:14px}.models{gap:10px}.choice{padding:9px 12px}.field{padding:12px}}
+@media(max-width:760px){header{height:68px}nav{gap:15px}.brand span,nav svg{display:none}.grid,.report{grid-template-columns:1fr;gap:16px}.intro canvas{width:100%;opacity:.58;mask-image:linear-gradient(90deg,transparent 38%,#000)}.intro p{max-width:70%}.intro h1{font-size:32px}h1{font-size:25px}.card{padding:16px;border-radius:18px}.drop,.field{height:204px;margin-top:12px}.tab{gap:4px;font-size:13px}.compare{grid-template-columns:1fr;gap:6px}.compare:first-of-type{display:none}.compare span:last-child:before{content:'本文：';font-weight:700}.entry time,.entry .doc{display:none}.report .fig{display:block}.fig h2{margin-bottom:16px}.plate{top:69px;background:#111c2c;border-radius:12px;padding:6px 0 8px;margin-bottom:14px;box-shadow:0 8px 12px #101a28}.plate img{max-height:31dvh}.plate .row{font-size:12px}.row{flex-wrap:wrap}.tools{font-size:14px}.models{gap:10px}.choice{padding:9px 12px}.field{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{header,.tools,.toc,.readmore,#progress,.rerun{display:none}*{background:white!important;color:black!important;box-shadow:none!important}body:before{display:none}.report{display:block}.card{border:none;padding:12px}.report img{width:85%;margin:auto}.fig{break-inside:avoid}}
+@media print{header,.tools,.toc,.readmore,#progress,.rerun{display:none}*{background:white!important;color:black!important;box-shadow:none!important}body:before{display:none}.report{display:block}.card{border:none;padding:12px}.report img{width:85%;margin:auto}.report .fig{display:block}.plate{position:static}.plate .row{display:none}.plate img{max-height:52vh}.note{break-inside:avoid}}
 #config{width:min(94vw,520px);padding:26px}#preferences{display:grid;gap:16px}#preferences label{display:grid;gap:6px;font-size:14px;font-weight:550}#preferences input,#preferences select{background:#091420;border:1px solid #385167;color:var(--ink);border-radius:12px;padding:12px 14px;width:100%;min-width:0;font:400 14px Inter,'Microsoft YaHei',sans-serif}
 #preferences small{font-size:12px;font-weight:400}#preferences .action{width:auto;min-width:112px;height:42px;padding:0 16px}#clearKey{color:#ffb4ac;font-size:14px}#clearKey:disabled{visibility:hidden}.choice span{min-width:0;overflow-wrap:anywhere}.choice input{flex-shrink:0}.choice small span{display:inline-block;max-width:155px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;vertical-align:bottom}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#16333c;border:1px solid #79e7cf;color:var(--ice);border-radius:16px;z-index:8}
 @media(max-width:430px){nav{gap:12px}.link{font-size:13px}.brand{gap:6px}.brand svg{width:30px}}
@@ -34,6 +51,7 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{cursor:po
 <section class="card record"><div class="row"><h2 id="recent"></h2><button class="link" onclick="location.hash='history'">查看全部 →</button></div><div id="records"></div></section></main>
 <main id="detail" hidden></main>
 <div id="toast" role="status" hidden></div>
+<dialog id="zoom" aria-label="查看原图"><div class="row"><b id="zoomTitle"></b><button onclick="$('zoom').close()">关闭 ×</button></div><div class="viewport"><img id="zoomPic" alt="" onclick="this.classList.toggle('large')"></div></dialog>
 <dialog id="config" aria-labelledby="settingTitle"><form id="preferences" autocomplete="off">
 <div class="row"><h2 id="settingTitle">模型设置</h2><button type="button" onclick="$('config').close()">关闭</button></div>
 <label>配置模型<select id="provider"><option value="gpt">GPT-6.3 Astra · 中档推理</option><option value="flash">DeepSeek Flash · 高推理</option></select></label>
@@ -43,7 +61,7 @@ button,input,select{font:inherit;color:inherit}button,a,select,summary{cursor:po
 <div id="configError" class="err" role="alert"></div>
 <div class="row"><button type="button" id="clearKey">清除密钥</button><button class="action">保存设置</button></div>
 </form></dialog>
-<dialog id="help"><div class="row"><h2>使用说明</h2><button onclick="help.close()">关闭</button></div><p>上传可复制文字的 PDF，或用 DOI、完整标题查找开放全文。若匹配到同名论文，请核对原文标题。扫描件需先识别文字。</p><p>选择模型后点击开始精读。在设置中为每个模型填写服务地址和 API Key。正文和选中的图页会发送至该服务。标题、DOI 和研究关键词会用于公开文献检索，请只提交可发送的内容。</p><p>讲解按论文的实际结构组织。点击图或页码可回看 PDF。超长论文会节选首尾。前沿部分来自近期检索样本，关键结论请核对原文。</p><p>论文和报告保存在本机 library 文件夹。</p></dialog>
+<dialog id="help"><div class="row"><h2>使用说明</h2><button onclick="help.close()">关闭</button></div><p>上传可复制文字的 PDF，或用 DOI、完整标题查找开放全文。若匹配到同名论文，请核对原文标题。扫描件需先识别文字。</p><p>选择模型后点击开始精读。在设置中为每个模型填写服务地址和 API Key。正文和选中的图页会发送至该服务。标题、DOI 和研究关键词会用于公开文献检索，请只提交可发送的内容。</p><p>讲解按论文的实际结构组织。点击插图放大，再点一次可查看原始比例。点击页码可回看 PDF。超长论文会节选首尾。前沿部分来自近期检索样本，关键结论请核对原文。</p><p>论文和报告保存在本机 library 文件夹。</p></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const paths={clock:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3h.01',file:'M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h4',chain:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',type:'M4 7V4h16v3M12 4v16m-4 0h8',arrow:'M4 12h16m-6-6 6 6-6 6',spark:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3M19 2v6m-3-3h6',book:'M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14'}
@@ -162,7 +180,23 @@ $('form').onsubmit=async e=>{
 const back='<div class="row tools"><button onclick="location.hash=\'\'">← 返回首页</button>'
 
 
-function prose(s){return esc(s)}
+function notes(content){
+ const blocks=Array.isArray(content)?content:[['',content]]
+ return '<div class="notes">'+blocks.map(block=>{
+   const [title,body]=Array.isArray(block)?block:['',block]
+   const paragraphs=String(body).split(/\n+|(?<=[。！？；])(?=\S)/).filter(Boolean)
+   return '<div class="note">'+(title?'<h3>'+esc(title)+'</h3>':'')+paragraphs.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>'
+ }).join('')+'</div>'
+}
+function enlarge(btn){
+ const img=btn.querySelector('img')
+ $('zoomTitle').textContent=img.alt
+ $('zoomPic').src=img.src
+ $('zoomPic').alt=img.alt
+ $('zoomPic').classList.remove('large')
+ $('zoom').showModal()
+}
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()}
 async function redo(key,btn){
  if(busy)return
  await settingsReady;if(!configData[engine.value].configured)return openSettings()
@@ -204,8 +238,8 @@ async function render(){
  '<div class="row wide rerun"><small>本次解读 · '+esc(a.engine)+'</small><div class="row"><select aria-label="重新精读模型" onchange="choose(this.value)" id="again"><option value="gpt">GPT-6.3 Astra · 中档推理</option><option value="flash">DeepSeek Flash · 高推理</option></select><button class="readmore" onclick="redo(\''+k+'\',this)">重新精读 ↗</button></div></div>'+
  '<div class="toc wide">'+toc.map(([id,name])=>'<button data-key="'+id+'" onclick="document.getElementById(this.dataset.key).scrollIntoView({behavior:reduced.matches?\'instant\':\'smooth\'})">'+name+'</button>').join('')+'</div>'+
  card('中文摘要','<p>'+esc(a.abstract)+'</p>','wide','summary')+
- card('研究思路与整体架构','<p>'+esc(a.architecture)+'</p>','wide blue','arch')+
- a.figures.map(([n,t,g])=>card(esc(t),'<a target="_blank" href="'+pdf+'#page='+n+'"><img alt="'+esc(t)+'" src="'+base+n+'.jpg">查看原文第 '+n+' 页 ↗</a><p>'+esc(g)+'</p>','wide fig')).join('')+
+ card('研究思路与整体架构',notes(a.architecture),'wide blue','arch')+
+ a.figures.map(([n,t,g])=>card(esc(t),'<div class="plate"><button onclick="enlarge(this)" aria-label="放大查看 '+esc(t)+'"><img alt="'+esc(t)+'" src="'+base+n+'.jpg"></button><div class="row"><span>点击图片放大</span><a target="_blank" href="'+pdf+'#page='+n+'">原文第 '+n+' 页 ↗</a></div></div>'+notes(g),'wide fig')).join('')+
  card('核心方法',a.sections.map(([title,body,n])=>'<div class="method"><div class="row"><h3>'+esc(title)+'</h3><a target="_blank" href="'+pdf+'#page='+n+'">原文第 '+n+' 页 ↗</a></div><p>'+esc(body)+'</p></div>').join(''),'wide','methods')+
  card('实验结果能说明什么？','<p>'+esc(a.evidence)+'</p>','wide','exp')+
  card('关键创新',list(a.new),'wide blue')+
@@ -214,7 +248,5 @@ async function render(){
  card('领域前沿','<small>截至 '+esc(a.date)+' · 近 18 个月的检索样本，独立于原文</small>'+(a.trend.length?a.trend.map(([s,ids])=>'<p>'+esc(s)+' '+ids.map(i=>'<a href="'+esc(a.sources[i-1][2])+'" target="_blank">['+i+']</a>').join(' ')+'</p>').join('')+a.sources.map(([t,date,url],i)=>'<a class="source" target="_blank" href="'+esc(url)+'">['+(i+1)+'] '+esc(t)+' · '+esc(date)+' ↗</a>').join(''):'<p>本次未取得相关文献，无法概括近期进展。</p>'),'wide','front')+'<small class="wide">AI 辅助解读可能存在误差，引用数据与结论前请核对原文。报告编号 '+esc(k)+'</small></article>'
  $('again').value=engine.value;scrollMark()
 }
-document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.naturalWidth/e.target.naturalHeight>2.3)e.target.classList.add('panorama')},true)
 window.onhashchange=render;render()
 </script></body></html>
-
