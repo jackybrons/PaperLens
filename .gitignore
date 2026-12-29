@@ -1,0 +1,12 @@
+# Only project source belongs in Git.
+/settings.local.json
+/library/
+/原始论文/
+*.pdf
+*.jpg
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

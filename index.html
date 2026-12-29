@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-CN" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="page-type" content="software"><meta name="site-kind" content="software"><link rel="icon" href="data:,"><title>纸间 · PaperLens</title>
+<style>
+@font-face{font-family:Inter;src:url(/inter.woff2)}
+:root{color-scheme:dark;--ice:#87f5da;--soft:#a6b5cb;--line:#ffffff19;--ink:#f2f6ff}
+*{box-sizing:border-box}body{margin:0;background:#080d17;color:var(--ink);font:16px/1.75 Inter,'Microsoft YaHei',sans-serif}body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 8%,#132749 0,transparent 54%),radial-gradient(ellipse at 12% 55%,#0c282e,transparent 54%)}
+button,input,select{font:inherit;color:inherit}button,a,select,summary{cursor:pointer;transition:.2s}button{border:0;background:none;padding:0}button:hover,a:hover{color:var(--ice)}button:active{transform:scale(.982)}:focus-visible{outline:2px solid var(--ice);outline-offset:3px}a{color:var(--ice);text-decoration:none}svg{vertical-align:middle;flex-shrink:0}header,main{max-width:1180px;margin:auto;padding:0 40px}header,.row,.brand,.link,.action,.tab,h2,nav,.choice{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{height:82px;border-bottom:1px solid var(--line)}.brand{font-weight:750;font-size:21px;letter-spacing:-.6px}.brand span{font-size:15px;letter-spacing:-.35px;color:#c3d2e6}.brand svg{filter:drop-shadow(0 0 12px #61f9dc33)}nav{gap:28px}.link{font-size:14px;gap:7px;color:#cfdaeb}.intro{position:relative;min-height:212px;display:grid;align-content:center;isolation:isolate}.intro canvas{position:absolute;top:0;right:0;width:70%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 90%,transparent);pointer-events:none}h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.4;letter-spacing:-.8px}.intro h1{font-size:clamp(34px,3.7vw,52px);letter-spacing:-2px}.intro span{background:linear-gradient(100deg,#8fffe0,#82bdff);background-clip:text;color:transparent}h2{font-size:19px;line-height:1.5}h3{font-size:16px}small,.muted,.intro p{font-size:14px;color:var(--soft)}.intro p{margin-top:10px;font-size:16px}.grid,.report{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}.card,dialog{border-radius:24px;background:linear-gradient(125deg,#152234ed,#101826f5);border:1px solid #d7efff22;padding:28px;min-width:0;box-shadow:inset 0 1px #ffffff08,0 12px 36px #04071229}
+.grid .card{position:relative;isolation:isolate;overflow:hidden}.grid .card:before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--x) var(--y),#70fde112,transparent)}.grid .card:hover:before{opacity:1}
+.tabs{display:flex;gap:4px;padding:5px;background:#060f1d99;border-radius:14px}.tab{flex:1;justify-content:center;font-size:14px;font-weight:550;gap:8px;height:40px;border-radius:10px;color:#a6b8cd}.tab.on{background:#24384c;color:#b3ffeb;box-shadow:inset 0 0 0 1px #8fffe022,0 4px 12px #0002}
+.drop,.field{height:258px;border:1px dashed #74b8c769;border-radius:18px;margin-top:20px;background:radial-gradient(ellipse at 50% 37%,#47e4da13,transparent 67%),radial-gradient(#9af8e41c .85px,transparent 1px) 0 0/16px 16px,#0a18259c}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;overflow-wrap:anywhere;padding:16px}.drop strong{max-width:100%;margin:12px 0 4px}.drop:hover,.drag{background-color:#153039;border-color:var(--ice);color:var(--ink)}.drop svg{filter:drop-shadow(0 5px 20px #41efde30);animation:bob 5s ease-in-out infinite}.drop:hover svg{filter:drop-shadow(0 5px 20px #41efde72)}
+.action{position:relative;overflow:hidden;background:linear-gradient(112deg,#87f7d4,#7bd9f9);color:#062335;width:100%;height:52px;border-radius:14px;justify-content:center;font-weight:700;margin-top:auto;box-shadow:0 4px 24px #68edd91c}.action:hover{color:#061428;box-shadow:0 4px 28px #68edd94d;transform:translateY(-2px)}.action:after{content:'';position:absolute;top:0;left:-40%;width:30%;height:100%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff8,transparent);transition:left .64s}.action:hover:after{left:120%}.action:disabled{cursor:wait;opacity:.85}.action:disabled:after{animation:shine 2s infinite}
+.models{display:flex;flex-direction:column;gap:12px}.models h2{margin-bottom:4px}.choice{cursor:pointer;position:relative;gap:14px;padding:12px 16px;background:#0a1220a6;border-radius:16px;border:1px solid var(--line);transition:.2s}.choice:hover{border-color:#74889c}.choice:has(:checked){border-color:#79e7cf;background:#16333c;box-shadow:inset 0 0 16px #62fcdc08}.choice b,.choice small{display:block}.choice small,.notice{font-size:12px}.choice input{margin-left:auto;accent-color:var(--ice);width:17px;height:17px}.choice svg{width:36px;height:36px}.notice{color:var(--soft);text-align:center}.wide{grid-column:1/-1}.record{margin:20px 0 42px}.record .link{color:var(--ice)}.entry{width:100%;text-align:left;margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:16px}.entry div{flex:1;min-width:0}.entry b,.entry small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.doc{padding:12px;background:#21354b;color:#8ad8f5;border-radius:14px}.empty{margin-top:20px;padding:20px 0 4px;border-top:1px solid var(--line);color:var(--soft);text-align:center;font-size:14px}
+.field{display:grid;align-content:center;gap:12px;padding:24px}.field input,select{padding:14px;border:1px solid #435570;border-radius:12px;background:#0c1625;width:100%;min-width:0}select{width:auto;padding:8px 12px;font-size:14px}dialog{width:min(92vw,530px);color:inherit;background:#121e30}dialog::backdrop{background:#050811ab;backdrop-filter:blur(9px)}dialog p{margin-top:16px;font-size:14px}.err{color:#ffb4ac;font-size:14px}.err:empty{display:none}
+.report{grid-template-columns:1fr 1fr;margin:22px 0 72px;overflow-wrap:anywhere}.report p,.report li{margin-top:14px;line-height:2;color:#d2ddeb;white-space:pre-line}.report h2{margin-bottom:16px}.peach{background:radial-gradient(ellipse at top right,#2a4977,transparent 73%),linear-gradient(130deg,#153934,#101c2d)}.peach h1{margin-top:10px}.report img{width:100%;display:block;border-radius:12px;margin-bottom:8px}.report ul{padding-left:22px}.report li::marker{color:var(--ice)}.compare{display:grid;grid-template-columns:1fr 2fr 2fr;gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:15px}.source{display:block;margin-top:12px;font-size:14px}.tools{margin-top:28px}.toc{position:sticky;top:8px;z-index:3;background:#101b2eee;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;display:flex;justify-content:space-around;padding:8px;gap:6px;overflow:auto;font-size:14px}.toc button{white-space:nowrap;color:var(--soft);padding:6px 14px;border-radius:9px}.toc button.on,.toc button:hover{background:#203846;color:var(--ice)}.report section{scroll-margin-top:90px}.report .fig{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.fig h2{grid-column:1/-1;margin-bottom:0}.report .fig p{margin:0}.report .fig:has(img.panorama){grid-template-columns:1fr}.fig img.panorama{max-width:900px;margin:auto}.method{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.method h3{font-size:18px;color:#a6f7e4}.method a,.fig a,.readmore{font-size:14px}.blue{background:linear-gradient(110deg,#142b36,#111d31)}
+#progress{position:fixed;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#81fadc,#6da8ff);z-index:10;box-shadow:0 0 16px #66f4d9}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes shine{to{left:125%}}@keyframes enter{from{opacity:0;transform:translateY(10px)}}.grid .card,.intro,.record,.report{animation:enter .55s both}.grid .models{animation-delay:.08s}.record{animation-delay:.15s}[hidden]{display:none!important}
+@media(max-width:900px){header,main{padding:0 18px}.card{padding:20px}.grid{grid-template-columns:1.3fr 1fr;gap:14px}.choice{gap:8px;padding:12px}.intro p{font-size:14px}.intro{min-height:176px}.toc{justify-content:flex-start}}
+@media(max-width:760px){header{height:68px}nav{gap:15px}.brand span,nav svg{display:none}.grid,.report{grid-template-columns:1fr;gap:16px}.intro canvas{width:100%;opacity:.58;mask-image:linear-gradient(90deg,transparent 38%,#000)}.intro p{max-width:70%}.intro h1{font-size:32px}h1{font-size:25px}.card{padding:16px;border-radius:18px}.drop,.field{height:204px;margin-top:12px}.tab{gap:4px;font-size:13px}.compare{grid-template-columns:1fr;gap:6px}.compare:first-of-type{display:none}.compare span:last-child:before{content:'本文：';font-weight:700}.entry time,.entry .doc{display:none}.report .fig{display:block}.fig h2{margin-bottom:16px}.report .fig p{margin-top:12px}.row{flex-wrap:wrap}.tools{font-size:14px}.models{gap:10px}.choice{padding:9px 12px}.field{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,.tools,.toc,.readmore,#progress,.rerun{display:none}*{background:white!important;color:black!important;box-shadow:none!important}body:before{display:none}.report{display:block}.card{border:none;padding:12px}.report img{width:85%;margin:auto}.fig{break-inside:avoid}}
+#config{width:min(94vw,520px);padding:26px}#preferences{display:grid;gap:16px}#preferences label{display:grid;gap:6px;font-size:14px;font-weight:550}#preferences input,#preferences select{background:#091420;border:1px solid #385167;color:var(--ink);border-radius:12px;padding:12px 14px;width:100%;min-width:0;font:400 14px Inter,'Microsoft YaHei',sans-serif}
+#preferences small{font-size:12px;font-weight:400}#preferences .action{width:auto;min-width:112px;height:42px;padding:0 16px}#clearKey{color:#ffb4ac;font-size:14px}#clearKey:disabled{visibility:hidden}.choice span{min-width:0;overflow-wrap:anywhere}.choice input{flex-shrink:0}.choice small span{display:inline-block;max-width:155px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;vertical-align:bottom}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#16333c;border:1px solid #79e7cf;color:var(--ice);border-radius:16px;z-index:8}
+@media(max-width:430px){nav{gap:12px}.link{font-size:13px}.brand{gap:6px}.brand svg{width:30px}}
+</style></head><body><div id="progress"></div>
+<header><button class="brand" onclick="location.hash=''"><svg width="38" height="38" viewBox="0 0 40 40"><path fill="#81d5ff" d="M2 8q8 0 16 5v23Q11 31 2 31Z"/><path fill="#87f5da" d="M21 13q8-5 17-5v23q-9 0-17 5Z"/><path fill="#e8faff" d="M21 10l9-9v6l-9 4Z"/></svg>纸间<span>PaperLens</span></button><nav><button class="link" onclick="location.hash='history'" id="hist"></button><button class="link" onclick="help.showModal()" id="guide"></button><button class="link" id="gear" onclick="openSettings()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m5 0h9M3 12h11m5 0h2M3 18h2m5 0h11"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="7.5" cy="18" r="2.5"/></svg>设置</button></nav></header>
+<main id="home"><div class="intro"><canvas id="wave" aria-hidden="true"></canvas><h1>今天读<span>哪篇论文？</span></h1><p>对照原图读懂核心方法，理清创新点与研究脉络。</p></div>
+<form class="grid" id="form"><section class="card"><div class="tabs" id="tabs"></div><input type="file" accept=".pdf,application/pdf" hidden id="file">
+<button type="button" class="drop" id="drop"><svg viewBox="0 0 152 112" width="150" height="110" fill="none"><defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#294f64"/><stop offset="1" stop-color="#173144"/></linearGradient></defs><g stroke="#7dece2"><ellipse cx="76" cy="91" rx="63" ry="15" opacity=".25"/><ellipse cx="76" cy="91" rx="48" ry="10" opacity=".5"/><rect x="45" y="16" width="56" height="73" rx="7" transform="rotate(-14 73 52)" fill="#19587a" stroke="#7fbaf9"/><g transform="rotate(8 76 52)" stroke-width="1.6"><path fill="url(#glass)" d="M55 9h35l16 16v59q0 6-6 6H55q-6 0-6-6V15q0-6 6-6Z"/><path d="M90 9v16h16M59 35h36M59 43h26" stroke-linecap="round"/><rect x="58" y="56" width="41" height="23" rx="5" fill="#89f3d6"/><text x="65" y="72" stroke="none" fill="#0a2c35" font-size="13" font-weight="800">PDF</text></g><path d="M125 19v14m-7-7h14M28 46v10m-5-5h10" stroke-width="2" stroke-linecap="round"/></g></svg><strong id="filename">拖拽 PDF 到这里，或点击上传</strong><small id="hint">支持可复制文字的 PDF 文件</small></button>
+<div id="field" class="field" hidden><label for="q" id="prompt"></label><input id="q"><small>将自动查找开放获取的论文全文</small></div></section>
+<section class="card models"><h2>精读模型</h2>
+<label class="choice"><svg viewBox="0 0 40 40" fill="none" stroke="#88f9db" stroke-width="1.8"><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="8" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="18"/><circle cx="20" cy="20" r="2" fill="#88f9db"/></svg><span><b>GPT-6.3 Astra</b><small>中档推理 · <span id="gptHost"></span></small></span><input type="radio" name="engine" value="gpt" checked></label>
+<label class="choice"><svg viewBox="0 0 40 40" fill="none" stroke="#84b9ff" stroke-width="2" stroke-linejoin="round"><path fill="#284671" d="M22 2 5 24h13l-2 14 19-24H21Z"/><path d="M11 6 4 15m30 11-7 9"/></svg><span><b>DeepSeek Flash</b><small>高推理 · <span id="flashHost"></span></small></span><input type="radio" name="engine" value="flash"></label>
+<button class="action" id="go"></button><div class="notice">正文与选中图页将发送至所选服务，按接口计费</div><div role="status" class="err" id="err"></div></section></form>
+<section class="card record"><div class="row"><h2 id="recent"></h2><button class="link" onclick="location.hash='history'">查看全部 →</button></div><div id="records"></div></section></main>
+<main id="detail" hidden></main>
+<div id="toast" role="status" hidden></div>
+<dialog id="config" aria-labelledby="settingTitle"><form id="preferences" autocomplete="off">
+<div class="row"><h2 id="settingTitle">模型设置</h2><button type="button" onclick="$('config').close()">关闭</button></div>
+<label>配置模型<select id="provider"><option value="gpt">GPT-6.3 Astra · 中档推理</option><option value="flash">DeepSeek Flash · 高推理</option></select></label>
+<label>接口地址 · Base URL<input id="baseURL" type="url" required placeholder="https://example.com/v1" spellcheck="false"><small id="endpoint"></small></label>
+<label>API Key<input id="secret" type="password" autocomplete="new-password" spellcheck="false" placeholder="输入接口密钥"><small id="keyState"></small></label>
+<small>新密钥以明文保存在本机 settings.local.json 中，已排除在 Git 提交之外。请只使用你信任的接口。</small>
+<div id="configError" class="err" role="alert"></div>
+<div class="row"><button type="button" id="clearKey">清除密钥</button><button class="action">保存设置</button></div>
+</form></dialog>
+<dialog id="help"><div class="row"><h2>使用说明</h2><button onclick="help.close()">关闭</button></div><p>上传可复制文字的 PDF，或用 DOI、完整标题查找开放全文。若匹配到同名论文，请核对原文标题。扫描件需先识别文字。</p><p>选择模型后点击开始精读。在设置中为每个模型填写服务地址和 API Key。正文和选中的图页会发送至该服务。标题、DOI 和研究关键词会用于公开文献检索，请只提交可发送的内容。</p><p>讲解按论文的实际结构组织。点击图或页码可回看 PDF。超长论文会节选首尾。前沿部分来自近期检索样本，关键结论请核对原文。</p><p>论文和报告保存在本机 library 文件夹。</p></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={clock:'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3h.01',file:'M6 3h8l5 5v13H5V3h1m8 0v6h5M9 13h6m-6 4h4',chain:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',type:'M4 7V4h16v3M12 4v16m-4 0h8',arrow:'M4 12h16m-6-6 6 6-6 6',spark:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3M19 2v6m-3-3h6',book:'M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14'}
+const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[k]+'"/></svg>'
+for(let [id,k,t] of [['hist','clock','阅读记录'],['guide','help','使用说明'],['recent','book','最近阅读'],['go','spark','开始精读']])$(id).innerHTML=icon(k)+t
+const engine=$('form').elements.engine
+engine.value=localStorage.paperLensEngine==='flash'?'flash':'gpt'
+function choose(v){engine.value=v;localStorage.paperLensEngine=v}
+document.querySelectorAll('[name=engine]').forEach(el=>el.onchange=()=>choose(el.value))
+let configData,toastTimer
+function updateSettings(data){
+ configData=data
+ for(const k of ['gpt','flash']){
+   const v=data[k]
+   $(k+'Host').textContent=v.configured?new URL(v.url).host:'待配置'
+   $(k+'Host').title=v.url
+ }
+}
+const settingsReady=fetch('/settings').then(r=>r.json()).then(updateSettings)
+function showProvider(){
+ const k=$('provider').value,v=configData[k]
+ $('baseURL').value=v.url;$('secret').value='';$('configError').textContent=''
+ $('endpoint').textContent='请求路径会自动补全 '+(k==='gpt'?'/responses':'/chat/completions')
+ $('keyState').textContent=v.configured?'已配置。留空保留当前密钥，更换地址需重新填写。':'尚未配置，请填写该服务提供的密钥。'
+ $('secret').placeholder=v.configured?'已配置 · 输入新密钥可替换':'输入接口密钥'
+ $('clearKey').disabled=!v.configured
+}
+$('provider').onchange=showProvider
+$('config').onclose=()=>{$('secret').value=''}
+async function openSettings(){
+ await settingsReady
+ $('provider').value=engine.value;showProvider();$('config').showModal()
+}
+async function saveConfig(clear){
+ const model=$('provider').value
+ if(clear&&!confirm('清除这个模型的密钥？再次使用前需要重新填写。'))return
+ try{
+  const url=clear?configData[model].url:$('baseURL').value.trim()
+  const r=await fetch('/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({engine:model,url,key:$('secret').value,clear})})
+  const result=await r.json()
+  if(!r.ok)throw Error(result.error)
+  updateSettings(result);$('config').close()
+  $('toast').textContent=clear?'已清除密钥':'模型设置已保存';$('toast').hidden=false
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2400)
+ }catch(e){$('configError').textContent=e.message}
+}
+$('preferences').onsubmit=e=>{e.preventDefault();saveConfig(false)}
+$('clearKey').onclick=()=>saveConfig(true)
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const canvas=$('wave'),ctx=canvas.getContext('2d')
+let px=0,py=0,dx=0,dy=0,last=-100
+document.addEventListener('pointermove',e=>{
+ px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5
+ let el=e.target.closest('.grid .card')
+ if(el){let r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.x+'px');el.style.setProperty('--y',e.clientY-r.y+'px')}
+})
+function draw(now){
+ if(!reduced.matches)requestAnimationFrame(draw)
+ if($('home').hidden||document.hidden||scrollY>340||now-last<32)return
+ last=now
+ let w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+ const t=now*.00055
+ dx+=(px-dx)*.06;dy+=(py-dy)*.06
+ const grad=ctx.createLinearGradient(0,0,w,0)
+ for(let [u,c] of [[0,'#4b80ff'],[.35,'#56afff'],[.55,'#73ffde'],[.78,'#74baff'],[1,'#5b7eff']])grad.addColorStop(u,c)
+ ctx.strokeStyle=grad;ctx.fillStyle=grad;ctx.globalCompositeOperation='lighter'
+ function pos(x,l){
+   const phase=x*8.4+t*.48+dx*.72
+   const amp=Math.sin(Math.PI*x)**.68
+   return h*(.52+amp*(.225*Math.sin(phase+l*1.25)+.15*Math.cos(x*11-t*.61+l*3.5)+.1*l+dy*.2))
+ }
+ for(let i=0;i<56;i++){
+   let l=i/55-.5;ctx.beginPath()
+   for(let j=0;j<=160;j++)ctx.lineTo(j*w/160,pos(j/160,l))
+   ctx.globalAlpha=.13+.22*Math.pow(Math.cos(l*6.28),6);ctx.lineWidth=i%9===0?1.45:.72;ctx.stroke()
+   if(i%2===0){let x=(t*(.07+i*.001)+i*.618)%1;ctx.beginPath();ctx.arc(x*w,pos(x,l),i%6===0?2.1:1.2,0,Math.PI*2);ctx.globalAlpha=.95;ctx.fill()}
+ }
+ for(let i=1;i<150;i++){let x=(i*.618)%1,y=(i*.3543)%1;ctx.globalAlpha=.34+.26*Math.sin(t+i);ctx.fillRect(x*w,y*h+6*Math.sin(t*.8+i),1.6,1.6)}
+}
+draw(0);reduced.onchange=()=>draw(performance.now())
+window.addEventListener('resize',()=>{if(reduced.matches)draw(performance.now())})
+let mode=0,picked,busy=false
+function elapsed(btn){
+ const start=Date.now()
+ const tick=()=>{const sec=Math.floor((Date.now()-start)/1000);btn.textContent='精读中 · '+Math.floor(sec/60)+' 分 '+sec%60+' 秒 · 请保持页面打开'}
+ tick()
+ return setInterval(tick,1000)
+}
+function switchMode(i){
+ if(busy)return
+ mode=i;$('drop').hidden=i!==0;$('field').hidden=!i;$('err').textContent=''
+ $('tabs').innerHTML=['上传 PDF','DOI 链接','论文标题'].map((t,j)=>'<button type="button" aria-pressed="'+(j===i)+'" class="tab '+(j===i?'on':'')+'" onclick="switchMode('+j+')">'+icon(['file','chain','type'][j])+t+'</button>').join('')
+ $('prompt').textContent=i===1?'粘贴 DOI 链接或编号':'输入完整论文标题'
+ $('q').placeholder=i===1?'https://doi.org/10.48550/arXiv.1706.03762':'Attention Is All You Need'
+ $('q').value='';if(i)$('q').focus()
+}
+switchMode(0)
+function select(f){if(!f||busy)return;picked=f;$('filename').textContent=f.name;$('hint').textContent=(f.size/1048576).toFixed(2)+' MB · 点击更换';$('err').textContent=''}
+$('drop').onclick=()=>$('file').click();$('file').onchange=e=>select(e.target.files[0])
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')}
+$('drop').ondragleave=()=>$('drop').classList.remove('drag')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').ondragleave();select(e.dataTransfer.files[0])}
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ await settingsReady;if(!configData[engine.value].configured)return openSettings()
+ if(!mode&&!picked)return $('file').click()
+ if(mode&&!$('q').value.trim())return $('q').focus()
+ const form=new FormData();form.append('engine',engine.value);form.append(mode?'q':'file',mode?$('q').value:picked)
+ busy=true;document.querySelectorAll('[name=engine]').forEach(el=>el.disabled=true);$('go').disabled=true;$('err').textContent='';const timer=elapsed($('go'))
+ try{let a=await (await fetch('/read',{method:'POST',body:form})).json();if(a.error)throw Error(a.error);location.hash=a.key}
+ catch(ex){$('err').textContent=ex.message}
+ finally{clearInterval(timer);busy=false;document.querySelectorAll('[name=engine]').forEach(el=>el.disabled=false);$('go').disabled=false;$('go').innerHTML=icon('spark')+'开始精读'}
+}
+const back='<div class="row tools"><button onclick="location.hash=\'\'">← 返回首页</button>'
+
+
+function prose(s){return esc(s)}
+async function redo(key,btn){
+ if(busy)return
+ await settingsReady;if(!configData[engine.value].configured)return openSettings()
+ busy=true;btn.disabled=true;const timer=elapsed(btn)
+ try{
+ const f=new FormData();f.append('existing',key);f.append('engine',engine.value)
+ const a=await(await fetch('/read',{method:'POST',body:f})).json()
+ if(a.error)throw Error(a.error)
+ location.hash=a.key
+ }catch(e){alert(e.message)}finally{clearInterval(timer);busy=false;btn.disabled=false;btn.textContent='重新精读'}
+}
+function scrollMark(){
+ const total=document.documentElement.scrollHeight-innerHeight
+ $('progress').style.transform='scaleX('+(total>0&&document.querySelector('.report')?scrollY/total:0)+')'
+ const buttons=Array.from(document.querySelectorAll('.toc button'))
+ if(!buttons.length)return
+ const here=buttons.filter(b=>$(b.dataset.key).getBoundingClientRect().top<150).at(-1)||buttons[0]
+ buttons.forEach(b=>b.classList.toggle('on',b===here))
+}
+window.addEventListener('scroll',scrollMark,{passive:true})
+async function render(){
+ let k=location.hash.slice(1),d=$('detail');window.scrollTo(0,0);$('home').hidden=!!k;d.hidden=!k;d.innerHTML='';scrollMark()
+ if(!k||k==='history'){
+ if(!k&&reduced.matches)draw(performance.now())
+ let rows=await(await fetch('/library')).json()
+ if(k!==location.hash.slice(1))return
+ let entries=rows.slice(0,k?rows.length:3).map(([id,cn,title,date,label])=>'<button class="entry" onclick="location.hash=\''+id+'\'"><span class="doc">'+icon('file')+'</span><div><b>'+esc(title)+'</b><small>'+esc(cn)+'</small></div><time class="muted">'+esc(label)+' · '+esc(date)+'</time>'+icon('arrow')+'</button>').join('')||'<p class="empty">暂无阅读记录，完成精读后会自动保存在这里。</p>'
+ if(k)d.innerHTML=back+'</div><section class="card record"><h2>阅读记录</h2>'+entries+'</section>';else $('records').innerHTML=entries
+ return}
+ let base='/paper/'+k+'/',pdf=base+'paper.pdf',response=await fetch(base+'report.json')
+ if(!response.ok){location.hash='';return}
+ let a=await response.json()
+ if(k!==location.hash.slice(1))return
+ const list=arr=>'<ul>'+arr.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'
+ const card=(title,html,cls='',id='')=>'<section '+(id?'id="'+id+'"':'')+' class="card '+cls+'"><h2>'+title+'</h2>'+html+'</section>'
+ const toc=[['summary','摘要'],['arch','架构与原图'],['methods','核心方法'],['exp','实验与创新'],['diff','相关工作'],['limits','局限与方向'],['front','领域前沿']]
+ d.innerHTML=back+'<button onclick="print()">打印 / 保存为 PDF</button><a target="_blank" href="'+pdf+'">查看原文 ↗</a></div><article class="report">'+
+ '<div class="card peach wide"><small>'+esc(a.title)+'</small><h1>'+esc(a.cn)+'</h1><p>'+esc(a.take)+'</p>'+(a.cut?'<b>长文节选，仅分析开头与结尾。</b>':'')+'</div>'+
+ '<div class="row wide rerun"><small>本次解读 · '+esc(a.engine)+'</small><div class="row"><select aria-label="重新精读模型" onchange="choose(this.value)" id="again"><option value="gpt">GPT-6.3 Astra · 中档推理</option><option value="flash">DeepSeek Flash · 高推理</option></select><button class="readmore" onclick="redo(\''+k+'\',this)">重新精读 ↗</button></div></div>'+
+ '<div class="toc wide">'+toc.map(([id,name])=>'<button data-key="'+id+'" onclick="document.getElementById(this.dataset.key).scrollIntoView({behavior:reduced.matches?\'instant\':\'smooth\'})">'+name+'</button>').join('')+'</div>'+
+ card('中文摘要','<p>'+esc(a.abstract)+'</p>','wide','summary')+
+ card('研究思路与整体架构','<p>'+esc(a.architecture)+'</p>','wide blue','arch')+
+ a.figures.map(([n,t,g])=>card(esc(t),'<a target="_blank" href="'+pdf+'#page='+n+'"><img alt="'+esc(t)+'" src="'+base+n+'.jpg">查看原文第 '+n+' 页 ↗</a><p>'+esc(g)+'</p>','wide fig')).join('')+
+ card('核心方法',a.sections.map(([title,body,n])=>'<div class="method"><div class="row"><h3>'+esc(title)+'</h3><a target="_blank" href="'+pdf+'#page='+n+'">原文第 '+n+' 页 ↗</a></div><p>'+esc(body)+'</p></div>').join(''),'wide','methods')+
+ card('实验结果能说明什么？','<p>'+esc(a.evidence)+'</p>','wide','exp')+
+ card('关键创新',list(a.new),'wide blue')+
+ card('与相关工作的差异',[['相关工作','已有方法','本文的变化'],...a.compare].map(row=>'<div class="compare">'+row.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>').join(''),'wide','diff')+
+ card('局限与未解问题',list(a.limits),'','limits')+card('作者提出的后续方向',list(a.future))+
+ card('领域前沿','<small>截至 '+esc(a.date)+' · 近 18 个月的检索样本，独立于原文</small>'+(a.trend.length?a.trend.map(([s,ids])=>'<p>'+esc(s)+' '+ids.map(i=>'<a href="'+esc(a.sources[i-1][2])+'" target="_blank">['+i+']</a>').join(' ')+'</p>').join('')+a.sources.map(([t,date,url],i)=>'<a class="source" target="_blank" href="'+esc(url)+'">['+(i+1)+'] '+esc(t)+' · '+esc(date)+' ↗</a>').join(''):'<p>本次未取得相关文献，无法概括近期进展。</p>'),'wide','front')+'<small class="wide">AI 辅助解读可能存在误差，引用数据与结论前请核对原文。报告编号 '+esc(k)+'</small></article>'
+ $('again').value=engine.value;scrollMark()
+}
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.naturalWidth/e.target.naturalHeight>2.3)e.target.classList.add('panorama')},true)
+window.onhashchange=render;render()
+</script></body></html>
+
